@@ -10,7 +10,6 @@ pub fn run_length_encode(input: &str) -> Vec<(char, u32)> {
                 count += 1;
             } else {
                 result.push((c, count));
-
                 count = 1;
                 c = ch;
             }
