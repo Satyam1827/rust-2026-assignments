@@ -1,9 +1,36 @@
 pub const ALPHABET: &str = "abcdefghijklmnopqrstuvwxyz";
 
 pub fn caesar(input: &str, shift: i32) -> String {
-    let _ = (input, shift);
-    todo!("implement caesar")
+    let mut result = String::new();
+    let mut ch: char;
+    for c in input.chars() {
+        if c.is_ascii_alphabetic() {
+            ch = ((c as u8) + (shift.rem_euclid(ALPHABET.len() as i32)) as u8) as char;
+            if ch.is_ascii_alphabetic() {
+                result.push(ch);
+            } else if ch > 'z'{
+                ch = ('a' as u8 + (ch as u8 - 'z' as u8) - 1 as u8) as char;
+                result.push(ch);
+            } else if ch > 'Z'{
+                ch = ('A' as u8 + (ch as u8 - 'Z' as u8) - 1 as u8) as char;
+                result.push(ch);
+
+            }
+            
+        } else {
+            result.push(c);
+        }
+    }
+    result
 }
+
+/*
+z = 122, -2
+-2%26 = 24
+ch = 146
+ch = 97 + 146 - 122 - 1
+   = 120
+ */
 
 #[cfg(test)]
 mod tests {

@@ -1,6 +1,12 @@
 pub fn reverse_words(sentence: &str) -> String {
-    let _ = sentence;
-    todo!("implement reverse_words")
+    let mut reverse = String::new();
+    for (i, word) in sentence.trim().split_whitespace().rev().enumerate() {
+        if i > 0 { 
+            reverse.push(' ');
+        }
+        reverse.push_str(word);
+    }
+    reverse
 }
 
 #[cfg(test)]

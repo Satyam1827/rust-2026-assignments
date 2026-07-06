@@ -1,7 +1,25 @@
+use std::collections::{HashMap, HashSet};
+
 pub fn group_anagrams(words: &[String]) -> Vec<Vec<String>> {
-    let _ = words;
-    todo!("implement group_anagrams")
+    fn sort_word(word: &String) -> String {
+        let mut chars: Vec<char> = word.to_lowercase().chars().collect();
+        chars.sort();
+        chars.into_iter().collect()
+    }
+    let mut word_map: HashMap<String, Vec<String>> = HashMap::new();
+    
+    if words.is_empty() {
+        return vec![];
+    }
+    
+    for word in words {
+        let sorted = sort_word(word);
+        word_map.entry(sorted).or_insert_with(Vec::new).push(word.clone());
+    }
+    
+    word_map.into_values().collect()
 }
+
 
 #[cfg(test)]
 mod tests {

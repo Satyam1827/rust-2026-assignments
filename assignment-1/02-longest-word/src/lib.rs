@@ -1,6 +1,18 @@
 pub fn longest_word(sentence: &str) -> Option<&str> {
-    let _ = sentence;
-    todo!("implement longest_word")
+    let mut words = sentence.split_whitespace();
+    let mut longest;
+    match words.next() {
+        Some(word) => {
+            longest = word;
+            for w in words {
+                if w.len() > longest.len() {
+                    longest = w;
+                }
+            }
+            Some(longest)
+        }
+        None => None,
+    }    
 }
 
 #[cfg(test)]

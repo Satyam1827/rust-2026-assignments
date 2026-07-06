@@ -1,6 +1,22 @@
 pub fn min_max(xs: &[i32]) -> Option<(i32, i32)> {
-    let _ = xs;
-    todo!("implement min_max")
+    let mut min: i32;
+    let mut max: i32;
+    match xs {
+        [] => None,
+        _ => {
+            min = xs[0];
+            max = xs[0];
+            for i in xs {
+                if min > *i {
+                    min = *i;
+                }
+                if max < *i {
+                    max = *i;
+                }
+            }
+            Some((min, max))
+        },
+    }
 }
 
 #[cfg(test)]

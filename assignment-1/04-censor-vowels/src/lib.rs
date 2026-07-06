@@ -1,6 +1,16 @@
 pub fn censor_vowels(s: &mut String) {
-    let _ = s;
-    todo!("implement censor_vowels")
+    // let censored: String = s.chars().map(|c| match c {
+    //     'A' | 'E' | 'I' | 'O' | 'U' | 'a' | 'e' | 'i' | 'o' | 'u' => '*',
+    //     _ => c,
+    // }).collect();
+    let mut censored = String::new();
+    for c in s.chars() {
+        match c {
+            'A' | 'E' | 'I' | 'O' | 'U' | 'a' | 'e' | 'i' | 'o' | 'u' => censored.push('*'),
+            _ => censored.push(c),
+        };
+    }
+    *s = censored;
 }
 
 #[cfg(test)]

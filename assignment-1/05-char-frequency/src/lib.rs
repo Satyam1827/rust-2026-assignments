@@ -1,6 +1,19 @@
+use std::{cmp::Ordering::{Equal, Greater, Less}, collections::HashMap};
+
 pub fn char_frequency(input: &str) -> Vec<(char, u32)> {
-    let _ = input;
-    todo!("implement char_frequency")
+    let mut freq:HashMap<char, u32>  = HashMap::new();
+    for c in input.chars() { 
+        let count = freq.entry(c).or_insert(0);
+        *count += 1;
+    }
+    let mut result: Vec<(char, u32)> = freq.into_iter().collect();
+    result.sort_by(|a, b| 
+         match b.1.cmp(&a.1) {
+            Equal => a.0.cmp(&b.0),
+            Less => Less,
+            Greater => Greater
+         });
+    result
 }
 
 #[cfg(test)]

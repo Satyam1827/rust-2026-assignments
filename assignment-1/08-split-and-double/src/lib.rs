@@ -1,6 +1,12 @@
 pub fn split_and_double(xs: &mut Vec<i32>, mid: usize) -> (&mut [i32], &mut [i32]) {
-    let _ = (xs, mid);
-    todo!("implement split_and_double")
+    for i in xs.iter_mut() {
+        *i = *i*2;
+    }
+    if mid > xs.len() {
+        panic!();
+    } else {
+        xs.split_at_mut(mid)
+    }
 }
 
 #[cfg(test)]

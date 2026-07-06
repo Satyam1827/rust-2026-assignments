@@ -2,13 +2,35 @@ pub fn restock(
     inventory: Vec<(String, u32)>,
     more: Vec<(String, u32)>,
 ) -> Vec<(String, u32)> {
-    let _ = (inventory, more);
-    todo!("implement restock")
+    let mut merged_inventory= inventory;
+    for (name, quantity) in more {
+        let mut found = None;
+        for (n, q) in merged_inventory.iter_mut() {
+            if *n == name {
+                found = Some(q);
+                break;
+            }
+
+        }
+        match found {
+            Some(q) => {
+                *q += quantity;
+            }
+            None => {
+                merged_inventory.push((name, quantity));
+            }
+        }
+    }
+    merged_inventory
 }
 
 pub fn summary(inventory: &[(String, u32)]) -> String {
-    let _ = inventory;
-    todo!("implement summary")
+    let items = inventory.len();
+    let mut units = 0;
+    for (_, quantity) in inventory {
+        units += quantity;
+    }
+    format!("{} items, {} units", items, units)
 }
 
 #[cfg(test)]
